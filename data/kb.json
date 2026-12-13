@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "domain": "KWS Human-Wildlife Conflict",
+    "version": "1.0",
+    "author": "COM 316 Group B — B8",
+    "cfModel": "MYCIN",
+    "fuzzySets": {
+      "LOW":      [0.0, 0.3],
+      "MEDIUM":   [0.3, 0.6],
+      "HIGH":     [0.6, 0.8],
+      "CRITICAL": [0.8, 1.0]
+    }
+  },
+  "rules": [
+    { "id": "R01", "if": { "species": "elephant", "entity": "fence_breach" }, "then": { "action": "dispatch_fence_repair", "priority": "high" }, "cf": 0.85, "fuzzy": "HIGH" },
+    { "id": "R02", "if": { "species": "elephant", "entity": "crop_raid" }, "then": { "action": "dispatch_aerial", "priority": "high" }, "cf": 0.80, "fuzzy": "HIGH" },
+    { "id": "R03", "if": { "species": "elephant", "entity": "human_injury" }, "then": { "action": "dispatch_emergency_aerial", "priority": "critical" }, "cf": 0.95, "fuzzy": "CRITICAL" },
+    { "id": "R04", "if": { "species": "lion", "entity": "livestock_dead" }, "then": { "action": "dispatch_patrol", "priority": "high" }, "cf": 0.80, "fuzzy": "HIGH" },
+    { "id": "R05", "if": { "species": "lion", "entity": "human_injury" }, "then": { "action": "dispatch_vet", "priority": "critical" }, "cf": 0.92, "fuzzy": "CRITICAL" },
+    { "id": "R06", "if": { "species": "hyena", "entity": "livestock_dead" }, "then": { "action": "dispatch_patrol", "priority": "medium" }, "cf": 0.72, "fuzzy": "MEDIUM" },
+    { "id": "R07", "if": { "species": "buffalo", "entity": "fence_breach" }, "then": { "action": "dispatch_fence_repair", "priority": "high" }, "cf": 0.82, "fuzzy": "HIGH" },
+    { "id": "R08", "if": { "species": "buffalo", "entity": "village_approach" }, "then": { "action": "community_evacuation", "priority": "high" }, "cf": 0.78, "fuzzy": "HIGH" },
+    { "id": "R09", "if": { "entity": "human_injury" }, "then": { "action": "dispatch_vet", "priority": "critical" }, "cf": 0.90, "fuzzy": "CRITICAL" },
+    { "id": "R10", "if": { "entity": "no_injury", "species": "elephant" }, "then": { "action": "monitor", "priority": "low" }, "cf": 0.35, "fuzzy": "LOW" },
+    { "id": "R11", "if": { "entity": "herd_large" }, "then": { "action": "dispatch_aerial", "priority": "high" }, "cf": 0.83, "fuzzy": "HIGH" },
+    { "id": "R12", "if": { "entity": "herd_small" }, "then": { "action": "dispatch_patrol", "priority": "medium" }, "cf": 0.55, "fuzzy": "MEDIUM" },
+    { "id": "R13", "if": { "entity": "night_time" }, "then": { "action": "escalate_urgency", "priority": "high" }, "cf": 0.70, "fuzzy": "HIGH" },
+    { "id": "R14", "if": { "entity": "fence_breach", "location": "nyeri" }, "then": { "action": "dispatch_fence_repair", "priority": "high" }, "cf": 0.80, "fuzzy": "HIGH" },
+    { "id": "R15", "if": { "entity": "fence_breach", "location": "laikipia" }, "then": { "action": "dispatch_fence_repair", "priority": "high" }, "cf": 0.80, "fuzzy": "HIGH" },
+    { "id": "R16", "if": { "entity": "fence_breach", "location": "tsavo" }, "then": { "action": "dispatch_fence_repair", "priority": "high" }, "cf": 0.80, "fuzzy": "HIGH" },
+    { "id": "R17", "if": { "species": "elephant", "entity": "village_approach" }, "then": { "action": "community_evacuation", "priority": "critical" }, "cf": 0.88, "fuzzy": "CRITICAL" },
+    { "id": "R18", "if": { "species": "lion", "entity": "village_approach" }, "then": { "action": "dispatch_patrol", "priority": "high" }, "cf": 0.75, "fuzzy": "HIGH" },
+    { "id": "R19", "if": { "entity": "crop_raid" }, "then": { "action": "dispatch_aerial", "priority": "medium" }, "cf": 0.65, "fuzzy": "MEDIUM" },
+    { "id": "R20", "if": { "entity": "livestock_dead" }, "then": { "action": "dispatch_patrol", "priority": "medium" }, "cf": 0.60, "fuzzy": "MEDIUM" },
+    { "id": "R21", "if": { "species": "hyena", "entity": "night_time" }, "then": { "action": "dispatch_patrol", "priority": "high" }, "cf": 0.74, "fuzzy": "HIGH" },
+    { "id": "R22", "if": { "species": "buffalo", "entity": "human_injury" }, "then": { "action": "dispatch_vet", "priority": "critical" }, "cf": 0.90, "fuzzy": "CRITICAL" },
+    { "id": "R23", "if": { "species": "elephant", "entity": "herd_large" }, "then": { "action": "dispatch_aerial", "priority": "high" }, "cf": 0.84, "fuzzy": "HIGH" },
+    { "id": "R24", "if": { "species": "lion", "entity": "herd_large" }, "then": { "action": "dispatch_aerial", "priority": "medium" }, "cf": 0.50, "fuzzy": "MEDIUM" },
+    { "id": "R25", "if": { "entity": "no_injury", "entity2": "fence_breach" }, "then": { "action": "dispatch_fence_repair", "priority": "medium" }, "cf": 0.55, "fuzzy": "MEDIUM" },
+    { "id": "R26", "if": { "entity": "fence_breach" }, "then": { "action": "dispatch_fence_repair", "priority": "medium" }, "cf": 0.58, "fuzzy": "MEDIUM" },
+    { "id": "R27", "if": { "entity": "human_injury", "entity2": "night_time" }, "then": { "action": "dispatch_emergency_aerial", "priority": "critical" }, "cf": 0.96, "fuzzy": "CRITICAL" },
+    { "id": "R28", "if": { "species": "elephant", "entity": "no_injury", "entity2": "herd_small" }, "then": { "action": "monitor", "priority": "low" }, "cf": 0.30, "fuzzy": "LOW" },
+    { "id": "R29", "if": { "species": "hyena", "entity": "village_approach" }, "then": { "action": "community_evacuation", "priority": "medium" }, "cf": 0.62, "fuzzy": "MEDIUM" },
+    { "id": "R30", "if": { "species": "lion", "entity": "crop_raid" }, "then": { "action": "dispatch_patrol", "priority": "medium" }, "cf": 0.58, "fuzzy": "MEDIUM" }
+  ]
+}

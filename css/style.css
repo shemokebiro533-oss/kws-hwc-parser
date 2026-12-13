@@ -1,0 +1,26 @@
+body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; }
+#ui-panel {
+  position: fixed; bottom: 18px; left: 18px; z-index: 10;
+  width: 340px; background: rgba(10, 26, 42, 0.92);
+  border: 1px solid #4fc3f7; border-radius: 10px;
+  padding: 12px; color: #e3f2fd; box-shadow: 0 0 20px #4fc3f755;
+}
+#ui-panel h2 { font-size: 14px; margin: 0 0 8px; color: #4fc3f7; letter-spacing: 1px; }
+#sms-input {
+  width: 100%; box-sizing: border-box; background: #071521;
+  color: #e3f2fd; border: 1px solid #2a5a7a; border-radius: 6px;
+  padding: 8px; font-size: 13px; resize: vertical;
+}
+#parse-btn {
+  width: 100%; margin-top: 8px; padding: 9px; cursor: pointer;
+  background: #4fc3f7; color: #071521; border: none; border-radius: 6px;
+  font-weight: 700; letter-spacing: 1px;
+}
+#parse-btn:hover { background: #81d4fa; }
+#samples { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+#samples span {
+  font-size: 11px; padding: 4px 8px; cursor: pointer;
+  background: #102a43; border: 1px solid #2a5a7a; border-radius: 12px;
+  color: #90caf9;
+}
+#samples span:hover { background: #1a3a5a; }
